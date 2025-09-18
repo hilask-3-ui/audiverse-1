@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  audiveris:
+    build: .
+    container_name: audiveris-cloud
+    ports:
+      - "8080:8080"
+    environment:
+      - OMR_THREADS=4
+      - OMR_TIMEOUT=900
+      - JAVA_OPTS=-Xms512m -Xmx4g
+      - UVICORN_WORKERS=2
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
